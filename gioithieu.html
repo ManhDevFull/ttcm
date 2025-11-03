@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giới thiệu hệ thống - QLĐV</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="assets/style.css">
+    <style>
+        .hero {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            align-items: center;
+        }
+
+        .hero-tags {
+            list-style: none;
+            margin: 16px 0 0;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .hero-tags li {
+            padding: 6px 12px;
+            border-radius: 999px;
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        .hero-visual {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            min-height: 240px;
+            background: linear-gradient(140deg, rgba(37, 99, 235, 0.85), rgba(55, 130, 245, 0.65));
+            color: #fff;
+            padding: 28px;
+        }
+
+        .hero-visual i {
+            position: absolute;
+            font-size: 120px;
+            opacity: 0.12;
+            right: 24px;
+            bottom: 10px;
+        }
+
+        .highlight-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-top: 24px;
+        }
+
+        .highlight-card {
+            padding: 20px;
+            border-radius: 18px;
+            background: #fff;
+            border: 1px solid rgba(37, 99, 235, 0.16);
+            box-shadow: 0 14px 32px rgba(15, 23, 42, 0.1);
+        }
+
+        .highlight-card h4 {
+            margin: 0 0 10px;
+            color: var(--primary-dark);
+        }
+
+        .timeline-card {
+            display: flex;
+            gap: 18px;
+            align-items: flex-start;
+        }
+
+        .timeline-card .icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            background: rgba(55, 130, 245, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-dark);
+        }
+
+        .contact-card {
+            display: grid;
+            gap: 16px;
+        }
+
+        .contact-card .channel {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 16px;
+            border-radius: 14px;
+            background: rgba(37, 99, 235, 0.08);
+        }
+    </style>
+</head>
+<body>
+    <header class="header-top">
+        <div class="header-content">
+            <div class="header-logo">
+                <div class="header-logo-icon"><i class="fa-solid fa-circle-info"></i></div>
+                <div>
+                    <h1>Giới thiệu hệ thống QLĐV</h1>
+                    <p>Hệ thống nền tảng số cho quản lý đoàn viên và hoạt động đoàn.</p>
+                </div>
+            </div>
+            <div class="header-user">
+                <button onclick="window.location.href='abc.html'">Bảng chức năng</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="breadcrumb">
+        <a href="abc.html">Trang chủ</a>
+        <span> / </span>
+        <span class="current">Giới thiệu hệ thống</span>
+    </div>
+
+    <main class="container">
+        <section class="card">
+            <div class="hero">
+                <div>
+                    <h2>Sứ mệnh &amp; tầm nhìn</h2>
+                    <p>QLĐV giúp số hóa toàn bộ nghiệp vụ của Đoàn Thanh niên: từ quản lý hồ sơ đoàn viên, tổ chức hoạt động đến báo cáo thống kê. Hệ thống hướng tới việc xây dựng môi trường kết nối minh bạch, kịp thời và cá nhân hóa trải nghiệm cho từng đoàn viên.</p>
+                    <ul class="hero-tags">
+                        <li><i class="fa-solid fa-shield-halved"></i> Bảo mật</li>
+                        <li><i class="fa-solid fa-bolt"></i> Tự động hóa</li>
+                        <li><i class="fa-solid fa-people-line"></i> Kết nối</li>
+                    </ul>
+                </div>
+                <div class="hero-visual">
+                    <h3>QLĐV Platform</h3>
+                    <p>Được xây dựng theo kiến trúc microservice, hỗ trợ mở rộng linh hoạt và tích hợp các giải pháp số của nhà trường.</p>
+                    <i class="fa-solid fa-network-wired"></i>
+                </div>
+            </div>
+        </section>
+
+        <section class="card">
+            <div class="card-header">
+                <div>
+                    <h2>Nhóm tính năng chính</h2>
+                    <p class="subtext">Hỗ trợ đoàn viên, cán bộ và ban lãnh đạo.</p>
+                </div>
+            </div>
+
+            <div class="highlight-grid">
+                <article class="highlight-card">
+                    <h4><i class="fa-solid fa-user-gear"></i> Quản lý đoàn viên</h4>
+                    <p>Hồ sơ tập trung, quy trình cập nhật thông tin tự động và theo dõi chặt chẽ tình trạng sổ đoàn.</p>
+                </article>
+                <article class="highlight-card">
+                    <h4><i class="fa-solid fa-calendar-check"></i> Hoạt động &amp; phong trào</h4>
+                    <p>Thiết lập, quảng bá, đăng ký và duyệt hoạt động trong cùng một nơi, với báo cáo chỉ số thời gian thực.</p>
+                </article>
+                <article class="highlight-card">
+                    <h4><i class="fa-solid fa-chart-line"></i> Báo cáo &amp; thống kê</h4>
+                    <p>Bộ dashboard đa chiều giúp lãnh đạo nắm bắt dữ liệu đoàn viên, đoàn phí, hoạt động và hiệu quả truyền thông.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="card">
+            <div class="card-header">
+                <div>
+                    <h2>Hành trình triển khai</h2>
+                    <p class="subtext">Từ nhu cầu thực tế đến vận hành toàn trường.</p>
+                </div>
+            </div>
+
+            <div class="grid">
+                <div class="timeline-card">
+                    <div class="icon"><i class="fa-solid fa-lightbulb"></i></div>
+                    <div>
+                        <strong>2022 - Khởi tạo ý tưởng</strong>
+                        <p class="subtext">Thu thập phản hồi từ 12 chi đoàn, xác định 18 bài toán nghiệp vụ ưu tiên.</p>
+                    </div>
+                </div>
+                <div class="timeline-card">
+                    <div class="icon"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+                    <div>
+                        <strong>2023 - Phát triển phiên bản Beta</strong>
+                        <p class="subtext">Hoàn thiện module quản lý đoàn viên, hoạt động và phân quyền cơ bản.</p>
+                    </div>
+                </div>
+                <div class="timeline-card">
+                    <div class="icon"><i class="fa-solid fa-users-rays"></i></div>
+                    <div>
+                        <strong>2024 - Mở rộng toàn trường</strong>
+                        <p class="subtext">Triển khai 100% khoa, tích hợp cổng thông tin truyền thông và kho dữ liệu.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="card">
+            <div class="card-header">
+                <div>
+                    <h2>Đội ngũ vận hành &amp; liên hệ</h2>
+                    <p class="subtext">Liên hệ nhanh khi cần hỗ trợ.</p>
+                </div>
+            </div>
+
+            <div class="contact-card">
+                <div class="channel">
+                    <i class="fa-solid fa-building-columns"></i>
+                    <div>
+                        <strong>Ban triển khai QLĐV</strong>
+                        <p class="subtext">Phòng 401, nhà A1, Đại học SPKT. Thời gian làm việc: 8h00 - 17h00.</p>
+                    </div>
+                </div>
+                <div class="channel">
+                    <i class="fa-solid fa-envelope-open-text"></i>
+                    <div>
+                        <strong>Email hỗ trợ</strong>
+                        <p class="subtext">support.qldv@spkt.edu.vn | Thời gian phản hồi trong vòng 24h.</p>
+                    </div>
+                </div>
+                <div class="channel">
+                    <i class="fa-solid fa-phone-volume"></i>
+                    <div>
+                        <strong>Hotline trực hệ</strong>
+                        <p class="subtext">1900 6868 (phím 3) | Hỗ trợ khẩn cấp hoạt động và sự kiện.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        © 2024 Đoàn khoa Công nghệ Số - Quản Lý Đoàn Viên.
+    </footer>
+</body>
+</html>

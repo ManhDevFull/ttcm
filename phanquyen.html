@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phân quyền - QLĐV</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="assets/style.css">
+    <style>
+        .layout {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        .user-list {
+            max-height: 520px;
+            overflow: auto;
+        }
+
+        .user-card {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .user-card .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: var(--surface-alt);
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-dark);
+        }
+
+        .user-card h4 {
+            margin: 0;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .role-group {
+            display: grid;
+            gap: 8px;
+        }
+
+        .role-option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .role-option input {
+            accent-color: var(--primary-color);
+        }
+
+        .role-option span {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        .permission-list {
+            display: grid;
+            gap: 6px;
+            margin-top: 12px;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        .log {
+            max-height: 220px;
+            overflow: auto;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 16px;
+            background: var(--surface);
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+    <header class="header-top">
+        <div class="header-content">
+            <div class="header-logo">
+                <div class="header-logo-icon"><i class="fa-solid fa-user-shield"></i></div>
+                <div>
+                    <h1>Phân quyền tài khoản</h1>
+                    <p>Quản lý vai trò của người dùng hệ thống.</p>
+                </div>
+            </div>
+            <div class="header-user">
+                <button onclick="window.location.href='abc.html'">Bảng chức năng</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="breadcrumb">
+        <a href="abc.html">Trang chủ</a>
+        <span> / </span>
+        <span class="current">Phân quyền</span>
+    </div>
+
+    <main class="container">
+        <section class="card">
+            <div class="card-header">
+                <h2>Tra cứu tài khoản</h2>
+            </div>
+
+            <div class="grid two">
+                <div class="form-group">
+                    <label for="searchInput">Từ khóa</label>
+                    <input id="searchInput" type="search" class="form-control" placeholder="Họ tên, email hoặc MSSV...">
+                </div>
+                <div class="form-group">
+                    <label for="filterUnit">Đơn vị</label>
+                    <select id="filterUnit" class="form-select">
+                        <option value="all">Tất cả đơn vị</option>
+                        <option value="CNS">Công nghệ số</option>
+                        <option value="CKM">Cơ khí chế tạo</option>
+                        <option value="KT">Kinh tế</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <section class="card">
+            <div class="card-header">
+                <h2>Danh sách tài khoản</h2>
+                <span id="totalUsers" class="subtext"></span>
+            </div>
+
+            <div class="layout">
+                <aside class="user-list">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Họ tên</th>
+                                <th>Vai trò</th>
+                                <th>Đơn vị</th>
+                            </tr>
+                        </thead>
+                        <tbody id="userTableBody"></tbody>
+                    </table>
+                </aside>
+
+                <section>
+                    <div class="card-section" style="margin-top:0;">
+                        <div class="user-card">
+                            <div class="avatar"><i class="fa-solid fa-user"></i></div>
+                            <div>
+                                <h4 id="detailName">Chưa chọn tài khoản</h4>
+                                <span id="detailEmail" class="subtext">--</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form id="roleForm" class="card-section">
+                        <h3>Chỉnh sửa vai trò</h3>
+                        <div class="role-group">
+                            <label class="role-option">
+                                <input type="radio" name="role" value="DoanVien">
+                                <strong>Đoàn viên</strong>
+                                <span>Xem thông tin cá nhân, đăng ký hoạt động</span>
+                            </label>
+                            <label class="role-option">
+                                <input type="radio" name="role" value="CanBoChiDoan">
+                                <strong>Cán bộ chi đoàn</strong>
+                                <span>Quản lý đoàn viên thuộc chi đoàn</span>
+                            </label>
+                            <label class="role-option">
+                                <input type="radio" name="role" value="QuanTriVien">
+                                <strong>Quản trị viên</strong>
+                                <span>Toàn quyền cấu hình hệ thống</span>
+                            </label>
+                        </div>
+
+                        <div class="permission-list" id="permissionList">
+                            Chọn vai trò để xem quyền áp dụng.
+                        </div>
+
+                        <div class="form-group" style="margin-top:16px;">
+                            <label for="note">Ghi chú nội bộ</label>
+                            <textarea id="note" class="form-textarea" placeholder="Thêm mô tả ngắn cho thay đổi (tùy chọn)"></textarea>
+                        </div>
+
+                        <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:16px;">
+                            <button type="submit" class="btn btn-success"><i class="fa-solid fa-floppy-disk"></i> Lưu</button>
+                            <button type="button" class="btn btn-outline" id="resetForm">Đặt lại</button>
+                        </div>
+                    </form>
+                </section>
+            </div>
+        </section>
+
+        <section class="card">
+            <div class="card-header">
+                <h2>Nhật ký cập nhật</h2>
+            </div>
+            <div class="log" id="activityLog">
+                <p class="subtext">Chưa có cập nhật nào.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        © 2024 Đoàn khoa Công nghệ Số - Quản Lý Đoàn Viên.
+    </footer>
+
+    <script>
+        const users = [
+            { id: 1, name: 'Nguyễn Văn An', email: 'an.nguyen@qldv.edu.vn', role: 'DoanVien', unit: 'CNS' },
+            { id: 2, name: 'Trần Thị Bình', email: 'binh.tran@qldv.edu.vn', role: 'CanBoChiDoan', unit: 'CNS' },
+            { id: 3, name: 'Lê Minh Đức', email: 'duc.le@qldv.edu.vn', role: 'DoanVien', unit: 'CKM' },
+            { id: 4, name: 'Phạm Hải Yến', email: 'yen.pham@qldv.edu.vn', role: 'QuanTriVien', unit: 'CNS' },
+            { id: 5, name: 'Hoàng Gia Huy', email: 'huy.hoang@qldv.edu.vn', role: 'CanBoChiDoan', unit: 'KT' }
+        ];
+
+        const rolePermissions = {
+            DoanVien: ['Xem thông tin cá nhân', 'Đăng ký hoạt động', 'Theo dõi sổ đoàn'],
+            CanBoChiDoan: ['Quản lý đoàn viên chi đoàn', 'Duyệt đăng ký hoạt động', 'Cập nhật biên bản họp'],
+            QuanTriVien: ['Tạo tài khoản mới', 'Cấu hình hệ thống', 'Phân quyền & vai trò', 'Theo dõi nhật ký hệ thống']
+        };
+
+        const searchInput = document.getElementById('searchInput');
+        const filterUnit = document.getElementById('filterUnit');
+        const userTableBody = document.getElementById('userTableBody');
+        const totalUsersBadge = document.getElementById('totalUsers');
+        const detailName = document.getElementById('detailName');
+        const detailEmail = document.getElementById('detailEmail');
+        const permissionList = document.getElementById('permissionList');
+        const roleForm = document.getElementById('roleForm');
+        const resetFormButton = document.getElementById('resetForm');
+        const activityLog = document.getElementById('activityLog');
+        let selectedUser = null;
+
+        function renderUsers() {
+            const keyword = searchInput.value.trim().toLowerCase();
+            const unit = filterUnit.value;
+            const filtered = users.filter(user => {
+                const matchesKeyword = `${user.name} ${user.email}`.toLowerCase().includes(keyword);
+                const matchesUnit = unit === 'all' || user.unit === unit;
+                return matchesKeyword && matchesUnit;
+            });
+
+            totalUsersBadge.textContent = `${filtered.length} tài khoản`;
+            userTableBody.innerHTML = filtered.map(user => `
+                <tr data-id="${user.id}" class="${selectedUser && selectedUser.id === user.id ? 'active' : ''}">
+                    <td>${user.name}</td>
+                    <td>${mapRole(user.role)}</td>
+                    <td>${user.unit}</td>
+                </tr>
+            `).join('');
+        }
+
+        function mapRole(role) {
+            if (role === 'DoanVien') return 'Đoàn viên';
+            if (role === 'CanBoChiDoan') return 'Cán bộ chi đoàn';
+            if (role === 'QuanTriVien') return 'Quản trị viên';
+            return role;
+        }
+
+        function updatePermissionPills(role) {
+            const permissions = rolePermissions[role];
+            if (!permissions) {
+                permissionList.innerHTML = '<span>Chọn vai trò để xem quyền</span>';
+                return;
+            }
+
+            permissionList.innerHTML = permissions
+                .map(text => `<span>${text}</span>`)
+                .join('');
+        }
+
+        function setSelectedUser(user) {
+            selectedUser = user;
+            detailName.textContent = user.name;
+            detailEmail.textContent = user.email;
+            roleForm.role.value = user.role;
+            updatePermissionPills(user.role);
+        }
+
+        function appendLog(message) {
+            const current = new Date().toLocaleString('vi-VN');
+            const line = document.createElement('p');
+            line.textContent = `[${current}] ${message}`;
+            activityLog.appendChild(line);
+        }
+
+        userTableBody.addEventListener('click', (event) => {
+            const row = event.target.closest('tr');
+            if (!row) return;
+            const id = Number(row.dataset.id);
+            const user = users.find(item => item.id === id);
+            if (user) {
+                setSelectedUser(user);
+                renderUsers();
+            }
+        });
+
+        searchInput.addEventListener('input', renderUsers);
+        filterUnit.addEventListener('change', renderUsers);
+
+        roleForm.addEventListener('change', (event) => {
+            if (event.target.name === 'role') {
+                updatePermissionPills(event.target.value);
+            }
+        });
+
+        roleForm.addEventListener('submit', (event) => {
+            event.preventDefault();
+            if (!selectedUser) {
+                alert('Vui lòng chọn tài khoản trước khi lưu thay đổi.');
+                return;
+            }
+            const newRole = roleForm.role.value;
+            const note = document.getElementById('note').value.trim();
+
+            selectedUser.role = newRole;
+            appendLog(`Cập nhật vai trò ${selectedUser.name} -> ${mapRole(newRole)}. Ghi chú: ${note || 'Không có'}.`);
+            alert('Đã lưu thay đổi vai trò thành công.');
+            renderUsers();
+        });
+
+        resetFormButton.addEventListener('click', () => {
+            roleForm.reset();
+            selectedUser = null;
+            detailName.textContent = 'Chưa chọn tài khoản';
+            detailEmail.textContent = '--';
+            permissionList.innerHTML = '<span>Chọn vai trò để xem quyền</span>';
+        });
+
+        renderUsers();
+    </script>
+</body>
+</html>

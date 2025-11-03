@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng ký tham gia hoạt động - QLĐV</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="assets/style.css">
+    <style>
+        .filters {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .activities {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+        }
+
+        .activity-card {
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 18px;
+            background: var(--surface);
+            cursor: pointer;
+            transition: background 0.2s ease, border-color 0.2s ease;
+        }
+
+        .activity-card:hover,
+        .activity-card.active {
+            border-color: var(--primary-dark);
+            background: var(--surface-alt);
+        }
+
+        .activity-card h4 {
+            margin: 0 0 8px;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .activity-card .meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 24px;
+            align-items: start;
+        }
+
+        .detail-panel {
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 20px;
+            background: var(--surface);
+        }
+
+        .quota-bar {
+            width: 100%;
+            height: 8px;
+            border-radius: 4px;
+            background: var(--surface-alt);
+            margin-top: 10px;
+            overflow: hidden;
+        }
+
+        .quota-bar span {
+            display: block;
+            height: 100%;
+            background: var(--accent-success);
+        }
+
+        .success-box {
+            display: none;
+            margin-top: 16px;
+            padding: 14px;
+            border-radius: 8px;
+            border: 1px solid rgba(14, 165, 233, 0.4);
+            background: var(--surface-alt);
+            color: var(--primary-dark);
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <header class="header-top">
+        <div class="header-content">
+            <div class="header-logo">
+                <div class="header-logo-icon"><i class="fa-solid fa-calendar-check"></i></div>
+                <div>
+                    <h1>Đăng ký hoạt động</h1>
+                    <p>Chọn hoạt động phù hợp và gửi thông tin.</p>
+                </div>
+            </div>
+            <div class="header-user">
+                <button onclick="window.location.href='abc.html'">Bảng chức năng</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="breadcrumb">
+        <a href="abc.html">Trang chủ</a>
+        <span> / </span>
+        <span class="current">Đăng ký hoạt động</span>
+    </div>
+
+    <main class="container">
+        <section class="card">
+            <div class="card-header">
+                <h2>Lọc hoạt động</h2>
+            </div>
+
+            <div class="filters">
+                <div class="form-group">
+                    <label for="keyword">Từ khóa</label>
+                    <input id="keyword" type="search" class="form-control" placeholder="Tên hoạt động, đơn vị tổ chức...">
+                </div>
+                <div class="form-group">
+                    <label for="category">Chủ đề</label>
+                    <select id="category" class="form-select">
+                        <option value="all">Tất cả</option>
+                        <option value="tinh-nguyen">Tình nguyện</option>
+                        <option value="hoc-thuat">Học thuật</option>
+                        <option value="the-thao">Thể thao</option>
+                        <option value="van-hoa">Văn hóa</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="format">Hình thức</label>
+                    <select id="format" class="form-select">
+                        <option value="all">Tất cả</option>
+                        <option value="offline">Trực tiếp</option>
+                        <option value="online">Trực tuyến</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="timeRange">Thời gian</label>
+                    <select id="timeRange" class="form-select">
+                        <option value="all">Bất kỳ</option>
+                        <option value="week">Trong tuần này</option>
+                        <option value="month">Trong tháng</option>
+                        <option value="quarter">3 tháng tới</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <section class="card">
+            <div class="card-header">
+                <h2>Hoạt động đang mở đăng ký</h2>
+                <span id="activityCount" class="subtext"></span>
+            </div>
+
+            <div class="layout">
+                <section>
+                    <div class="activities" id="activityList"></div>
+                </section>
+
+                <aside class="detail-panel">
+                    <div id="detailBanner">
+                        <h3>Chưa chọn hoạt động</h3>
+                        <p class="subtext">Chọn một hoạt động trong danh sách để xem thông tin.</p>
+                    </div>
+
+                    <h3 style="margin-top:20px;">Thông tin đăng ký</h3>
+                    <form id="registerForm">
+                        <div class="form-group">
+                            <label for="fullName">Họ tên đoàn viên</label>
+                            <input id="fullName" type="text" class="form-control" placeholder="Ví dụ: Nguyễn Văn A">
+                        </div>
+                        <div class="form-group">
+                            <label for="studentId">MSSV</label>
+                            <input id="studentId" type="text" class="form-control" placeholder="23115053122120">
+                        </div>
+                        <div class="form-group">
+                            <label for="contactPhone">Số điện thoại</label>
+                            <input id="contactPhone" type="tel" class="form-control" placeholder="0912 345 678">
+                        </div>
+                        <div class="form-group">
+                            <label for="objective">Mục tiêu tham gia</label>
+                            <textarea id="objective" class="form-textarea" placeholder="Chia sẻ mục tiêu khi tham gia hoạt động..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="evidence">Đính kèm minh chứng (tùy chọn)</label>
+                            <input id="evidence" type="file" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label>
+                                <input id="commitment" type="checkbox">
+                                Tôi cam kết tham gia đầy đủ và tuân thủ nội quy.
+                            </label>
+                        </div>
+                        <button type="submit" class="btn btn-success" style="width: 100%;"><i class="fa-solid fa-paper-plane"></i> Gửi đăng ký</button>
+                    </form>
+                    <div class="success-box" id="successBox"></div>
+                </aside>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        © 2024 Đoàn khoa Công nghệ Số - Quản Lý Đoàn Viên.
+    </footer>
+
+    <script>
+        const activities = [
+            {
+                id: 1,
+                title: 'Chiến dịch mùa hè xanh 2024',
+                category: 'tinh-nguyen',
+                format: 'offline',
+                startDate: '2024-06-05',
+                endDate: '2024-07-15',
+                quota: { total: 120, registered: 82 },
+                organizer: 'Đoàn khoa CNS',
+                location: 'Quận 9, TP. Thủ Đức',
+                description: 'Tham gia các hoạt động tình nguyện, hỗ trợ cộng đồng và phát triển kỹ năng làm việc nhóm.',
+                timeRange: 'month'
+            },
+            {
+                id: 2,
+                title: 'Cuộc thi ý tưởng chuyển đổi số',
+                category: 'hoc-thuat',
+                format: 'offline',
+                startDate: '2024-05-20',
+                endDate: '2024-06-10',
+                quota: { total: 50, registered: 48 },
+                organizer: 'Đoàn trường',
+                location: 'Hội trường A5',
+                description: 'Tìm kiếm các ý tưởng sáng tạo ứng dụng chuyển đổi số trong quản lý đoàn hội.',
+                timeRange: 'month'
+            },
+            {
+                id: 3,
+                title: 'Webinar: Kỹ năng lãnh đạo đoàn viên',
+                category: 'hoc-thuat',
+                format: 'online',
+                startDate: '2024-05-18',
+                endDate: '2024-05-18',
+                quota: { total: 500, registered: 312 },
+                organizer: 'Ban tổ chức Trung ương Đoàn',
+                location: 'Zoom Meeting',
+                description: 'Chuỗi webinar trang bị kỹ năng lãnh đạo và quản lý đội nhóm cho cán bộ Đoàn.',
+                timeRange: 'week'
+            },
+            {
+                id: 4,
+                title: 'Giải bóng đá truyền thống khoa',
+                category: 'the-thao',
+                format: 'offline',
+                startDate: '2024-05-28',
+                endDate: '2024-06-25',
+                quota: { total: 32, registered: 16 },
+                organizer: 'Liên chi đoàn khoa',
+                location: 'Sân vận động trường',
+                description: 'Giải đấu thể thao nâng cao sức khỏe và tinh thần đoàn kết giữa các chi đoàn.',
+                timeRange: 'quarter'
+            }
+        ];
+
+        const state = { selectedId: null };
+
+        const keywordInput = document.getElementById('keyword');
+        const categorySelect = document.getElementById('category');
+        const formatSelect = document.getElementById('format');
+        const timeRangeSelect = document.getElementById('timeRange');
+        const activityList = document.getElementById('activityList');
+        const detailBanner = document.getElementById('detailBanner');
+        const registerForm = document.getElementById('registerForm');
+        const activityCount = document.getElementById('activityCount');
+        const successBox = document.getElementById('successBox');
+
+        function matchFilters(activity) {
+            const keyword = keywordInput.value.trim().toLowerCase();
+            const matchKeyword = activity.title.toLowerCase().includes(keyword)
+                || activity.organizer.toLowerCase().includes(keyword)
+                || activity.location.toLowerCase().includes(keyword);
+            const matchCategory = categorySelect.value === 'all' || activity.category === categorySelect.value;
+            const matchFormat = formatSelect.value === 'all' || activity.format === formatSelect.value;
+            const matchTime = timeRangeSelect.value === 'all' || activity.timeRange === timeRangeSelect.value;
+            return matchKeyword && matchCategory && matchFormat && matchTime;
+        }
+
+        function renderQuotaBar(activity) {
+            const percent = Math.min(100, Math.round((activity.quota.registered / activity.quota.total) * 100));
+            return `
+                <div class="quota-bar">
+                    <span style="width:${percent}%;"></span>
+                </div>
+                <p class="subtext">${activity.quota.registered}/${activity.quota.total} chỉ tiêu</p>
+            `;
+        }
+
+        function renderActivities() {
+            const filtered = activities.filter(matchFilters);
+            activityCount.textContent = `${filtered.length} hoạt động`;
+            activityList.innerHTML = filtered.map(activity => `
+                <article class="activity-card ${state.selectedId === activity.id ? 'active' : ''}" data-id="${activity.id}">
+                    <h4>${activity.title}</h4>
+                    <div class="meta">
+                        <span><i class="fa-solid fa-location-dot"></i> ${activity.location}</span>
+                        <span><i class="fa-solid fa-calendar-day"></i> ${activity.startDate} → ${activity.endDate}</span>
+                    </div>
+                    <p class="subtext">${activity.description}</p>
+                    ${renderQuotaBar(activity)}
+                </article>
+            `).join('');
+
+            if (filtered.length === 0) {
+                activityList.innerHTML = '<p class="subtext">Không tìm thấy hoạt động phù hợp với bộ lọc.</p>';
+            }
+        }
+
+        function showActivityDetail(activity) {
+            if (!activity) {
+                detailBanner.innerHTML = '<h3>Chưa chọn hoạt động</h3><p>Chọn một hoạt động trong danh sách để xem thông tin.</p>';
+                return;
+            }
+
+            const available = activity.quota.total - activity.quota.registered;
+            detailBanner.innerHTML = `
+                <h3>${activity.title}</h3>
+                <p>${activity.description}</p>
+                <p><strong>Thời gian:</strong> ${activity.startDate} → ${activity.endDate}</p>
+                <p><strong>Địa điểm/Hình thức:</strong> ${activity.location} • ${activity.format === 'online' ? 'Trực tuyến' : 'Trực tiếp'}</p>
+                <p><strong>Đơn vị tổ chức:</strong> ${activity.organizer}</p>
+                <p><strong>Chỉ tiêu còn lại:</strong> ${available} suất</p>
+                ${renderQuotaBar(activity)}
+            `;
+        }
+
+        activityList.addEventListener('click', (event) => {
+            const card = event.target.closest('.activity-card');
+            if (!card) return;
+            state.selectedId = Number(card.dataset.id);
+            renderActivities();
+            const activity = activities.find(item => item.id === state.selectedId);
+            showActivityDetail(activity);
+            successBox.style.display = 'none';
+        });
+
+        [keywordInput, categorySelect, formatSelect, timeRangeSelect].forEach(element => {
+            element.addEventListener('input', renderActivities);
+            element.addEventListener('change', renderActivities);
+        });
+
+        registerForm.addEventListener('submit', (event) => {
+            event.preventDefault();
+            successBox.style.display = 'none';
+
+            if (!state.selectedId) {
+                alert('Vui lòng chọn hoạt động trước khi gửi đăng ký.');
+                return;
+            }
+            const formData = new FormData(registerForm);
+            if (!formData.get('fullName') || !formData.get('studentId') || !formData.get('contactPhone')) {
+                alert('Vui lòng điền đầy đủ thông tin bắt buộc.');
+                return;
+            }
+            if (!formData.get('commitment')) {
+                alert('Bạn cần xác nhận cam kết tham gia.');
+                return;
+            }
+
+            const activity = activities.find(item => item.id === state.selectedId);
+            const currentCode = `DK${activity.id}${Date.now().toString().slice(-4)}`;
+            successBox.style.display = 'block';
+            successBox.textContent = `Đăng ký thành công! Mã đăng ký của bạn: ${currentCode}. Email xác nhận sẽ được gửi trong ít phút.`;
+
+            registerForm.reset();
+        });
+
+        renderActivities();
+        showActivityDetail(null);
+    </script>
+</body>
+</html>

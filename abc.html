@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QLĐV - Trang chức năng</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="assets/style.css">
+    <style>
+        .usecase-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .usecase-card {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding: 20px;
+            border-radius: var(--radius-card);
+            border: 1px solid var(--border-color);
+            background: var(--surface);
+            transition: box-shadow 0.2s ease;
+        }
+
+        .usecase-card:hover {
+            box-shadow: var(--shadow-soft);
+        }
+
+        .usecase-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: var(--surface-alt);
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-dark);
+        }
+
+        .usecase-card h3 {
+            margin: 0;
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .usecase-card p {
+            margin: 0;
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .usecase-card .link {
+            margin-top: auto;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 14px;
+            color: var(--primary-dark);
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <header class="header-top">
+        <div class="header-content">
+            <div class="header-logo">
+                <div class="header-logo-icon">
+                    <i class="fa-solid fa-people-group"></i>
+                </div>
+                <div>
+                    <h1>Bảng chức năng QLĐV</h1>
+                    <p>Truy cập nhanh tới từng nghiệp vụ chính của hệ thống.</p>
+                </div>
+            </div>
+            <div class="header-user">
+                <button onclick="window.location.href='tintuc.html'">Tin mới</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="breadcrumb">
+        <a href="#">Trang chủ</a>
+        <span> / </span>
+        <span class="current">Chức năng</span>
+    </div>
+
+    <main class="container">
+        <section class="card">
+            <div class="usecase-grid">
+                <article class="usecase-card">
+                    <div class="usecase-icon"><i class="fa-solid fa-user-shield"></i></div>
+                    <h3>Phân quyền</h3>
+                    <p>Cập nhật vai trò và quyền truy cập cho từng tài khoản.</p>
+                    <a class="link" href="phanquyen.html">Mở trang <i class="fa-solid fa-arrow-right"></i></a>
+                </article>
+
+                <article class="usecase-card">
+                    <div class="usecase-icon"><i class="fa-solid fa-key"></i></div>
+                    <h3>Đổi mật khẩu</h3>
+                    <p>Đổi mật khẩu và xác thực OTP nhanh chóng.</p>
+                    <a class="link" href="doimatkhau.html">Mở trang <i class="fa-solid fa-arrow-right"></i></a>
+                </article>
+
+                <article class="usecase-card">
+                    <div class="usecase-icon"><i class="fa-solid fa-circle-info"></i></div>
+                    <h3>Giới thiệu hệ thống</h3>
+                    <p>Tổng quan nền tảng và thông tin liên hệ hỗ trợ.</p>
+                    <a class="link" href="gioithieu.html">Mở trang <i class="fa-solid fa-arrow-right"></i></a>
+                </article>
+
+                <article class="usecase-card">
+                    <div class="usecase-icon"><i class="fa-solid fa-user-xmark"></i></div>
+                    <h3>Xử lý đăng ký</h3>
+                    <p>Duyệt hoặc từ chối hồ sơ tham gia hoạt động.</p>
+                    <a class="link" href="tuchoidhdk.html">Mở trang <i class="fa-solid fa-arrow-right"></i></a>
+                </article>
+
+                <article class="usecase-card">
+                    <div class="usecase-icon"><i class="fa-solid fa-calendar-check"></i></div>
+                    <h3>Đăng ký tham gia hoạt động</h3>
+                    <p>Tìm kiếm hoạt động và gửi đăng ký trực tuyến.</p>
+                    <a class="link" href="dangkyhoatdong.html">Mở trang <i class="fa-solid fa-arrow-right"></i></a>
+                </article>
+
+                <article class="usecase-card">
+                    <div class="usecase-icon"><i class="fa-solid fa-book"></i></div>
+                    <h3>Sổ đoàn</h3>
+                    <p>Tra cứu đoàn phí, hoạt động và điểm rèn luyện.</p>
+                    <a class="link" href="sodoan.html">Mở trang <i class="fa-solid fa-arrow-right"></i></a>
+                </article>
+
+                <article class="usecase-card">
+                    <div class="usecase-icon"><i class="fa-solid fa-bullhorn"></i></div>
+                    <h3>Tin tức &amp; thông báo</h3>
+                    <p>Xem nhanh các thông báo và bài viết mới nhất.</p>
+                    <a class="link" href="tintuc.html">Mở trang <i class="fa-solid fa-arrow-right"></i></a>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        © 2024 Đoàn khoa Công nghệ Số - Quản Lý Đoàn Viên.
+    </footer>
+</body>
+</html>

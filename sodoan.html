@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tình trạng sổ đoàn - QLĐV</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="assets/style.css">
+    <style>
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+        }
+
+        .stat-card {
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 18px;
+            background: var(--surface);
+        }
+
+        .stat-card span.value {
+            display: block;
+            font-size: 24px;
+            font-weight: 600;
+            margin-top: 8px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        .tab {
+            padding: 8px 14px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: var(--surface);
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .tab.active {
+            background: var(--primary-dark);
+            color: #fff;
+            border-color: var(--primary-dark);
+        }
+
+        .panel {
+            display: none;
+        }
+
+        .panel.active {
+            display: block;
+        }
+
+        .progress {
+            height: 8px;
+            border-radius: 4px;
+            background: var(--surface-alt);
+            overflow: hidden;
+        }
+
+        .progress span {
+            display: block;
+            height: 100%;
+            background: var(--accent-success);
+        }
+
+        .notes {
+            margin-top: 14px;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(245, 158, 11, 0.4);
+            background: rgba(245, 158, 11, 0.08);
+            color: var(--text-dark);
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+    <header class="header-top">
+        <div class="header-content">
+            <div class="header-logo">
+                <div class="header-logo-icon"><i class="fa-solid fa-book"></i></div>
+                <div>
+                    <h1>Tình trạng sổ đoàn</h1>
+                    <p>Theo dõi đoàn phí và lịch sử hoạt động.</p>
+                </div>
+            </div>
+            <div class="header-user">
+                <button onclick="window.location.href='abc.html'">Bảng chức năng</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="breadcrumb">
+        <a href="abc.html">Trang chủ</a>
+        <span> / </span>
+        <span class="current">Sổ đoàn</span>
+    </div>
+
+    <main class="container">
+        <section class="card">
+            <div class="card-header">
+                <h2>Tổng quan</h2>
+                <span class="subtext">Đồng bộ ngày 12/05/2024</span>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h4>Đoàn phí</h4>
+                    <span class="value">100%</span>
+                    <p class="subtext">Đã hoàn tất đóng đoàn phí đến tháng 05/2024.</p>
+                </div>
+                <div class="stat-card">
+                    <h4>Hoạt động</h4>
+                    <span class="value">08</span>
+                    <p class="subtext">Hoạt động đã tham gia trong năm học 2023-2024.</p>
+                </div>
+                <div class="stat-card">
+                    <h4>Điểm rèn luyện</h4>
+                    <span class="value">86/100</span>
+                    <p class="subtext">Xếp loại tốt - Học kỳ II năm học 2023-2024.</p>
+                </div>
+                <div class="stat-card">
+                    <h4>Khen thưởng</h4>
+                    <span class="value">02</span>
+                    <p class="subtext">Giấy khen cấp khoa và cấp trường.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="card">
+            <div class="card-header">
+                <h2>Dữ liệu chi tiết</h2>
+            </div>
+
+            <div class="tabs">
+                <button class="tab active" data-target="panel-fee">Đoàn phí</button>
+                <button class="tab" data-target="panel-activity">Hoạt động</button>
+                <button class="tab" data-target="panel-score">Điểm rèn luyện</button>
+            </div>
+
+            <div class="panel active" id="panel-fee">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tháng</th>
+                            <th>Số tiền</th>
+                            <th>Ngày nộp</th>
+                            <th>Trạng thái</th>
+                        </tr>
+                    </thead>
+                    <tbody id="feeTableBody"></tbody>
+                </table>
+                <div class="notes">
+                    <strong>Ghi chú:</strong> Đoàn viên đã hoàn tất đoàn phí năm học 2023-2024. Vui lòng tiếp tục đóng vào tháng 09/2024 cho năm học mới.
+                </div>
+            </div>
+
+            <div class="panel" id="panel-activity">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tên hoạt động</th>
+                            <th>Vai trò</th>
+                            <th>Thời gian</th>
+                            <th>Minh chứng</th>
+                        </tr>
+                    </thead>
+                    <tbody id="activityTableBody"></tbody>
+                </table>
+                <div class="notes">
+                    <strong>Lưu ý:</strong> Nếu có sai lệch về minh chứng, hãy gửi yêu cầu điều chỉnh kèm file chứng minh cho cán bộ chi đoàn.
+                </div>
+            </div>
+
+            <div class="panel" id="panel-score">
+                <div class="grid">
+                    <div>
+                        <h3>Điểm rèn luyện chi tiết</h3>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Tiêu chí</th>
+                                    <th>Điểm</th>
+                                </tr>
+                            </thead>
+                            <tbody id="scoreTableBody"></tbody>
+                        </table>
+                    </div>
+                    <div>
+                        <h3>Quá trình đánh giá</h3>
+                        <ul class="timeline" id="scoreTimeline"></ul>
+                    </div>
+                </div>
+                <div class="notes">
+                    <strong>Đề xuất:</strong> Để nâng cao điểm rèn luyện, hãy đăng ký thêm hoạt động học thuật trong học kỳ tới.
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        © 2024 Đoàn khoa Công nghệ Số - Quản Lý Đoàn Viên.
+    </footer>
+
+    <script>
+        const feeTableBody = document.getElementById('feeTableBody');
+        const activityTableBody = document.getElementById('activityTableBody');
+        const scoreTableBody = document.getElementById('scoreTableBody');
+        const scoreTimeline = document.getElementById('scoreTimeline');
+        const tabs = document.querySelectorAll('.tab');
+        const panels = document.querySelectorAll('.panel');
+
+        const feeData = [
+            { month: '01/2024', money: '20.000đ', date: '05/01/2024', status: 'Đã nộp' },
+            { month: '02/2024', money: '20.000đ', date: '07/02/2024', status: 'Đã nộp' },
+            { month: '03/2024', money: '20.000đ', date: '08/03/2024', status: 'Đã nộp' },
+            { month: '04/2024', money: '20.000đ', date: '10/04/2024', status: 'Đã nộp' },
+            { month: '05/2024', money: '20.000đ', date: '09/05/2024', status: 'Đã nộp' }
+        ];
+
+        const activityData = [
+            { name: 'Chiến dịch mùa hè xanh 2024', role: 'Thành viên', time: '06/2024', proof: 'Biên bản tham gia' },
+            { name: 'Ngày hội hiến máu nhân đạo', role: 'Tình nguyện viên', time: '03/2024', proof: 'Giấy chứng nhận' },
+            { name: 'Cuộc thi ý tưởng chuyển đổi số', role: 'Thành viên dự thi', time: '04/2024', proof: 'Giấy chứng nhận loại Khuyến khích' }
+        ];
+
+        const scoreData = [
+            { criteria: 'Điểm học tập', score: 24 },
+            { criteria: 'Ý thức chấp hành nội quy', score: 18 },
+            { criteria: 'Tham gia hoạt động đoàn', score: 22 },
+            { criteria: 'Công tác xã hội', score: 12 },
+            { criteria: 'Ý kiến đánh giá của cộng đồng', score: 10 }
+        ];
+
+        const scoreHistory = [
+            { time: '05/05/2024', action: 'Chi đoàn chấm điểm lần 1: 84 điểm' },
+            { time: '08/05/2024', action: 'Đoàn viên bổ sung minh chứng hoạt động tình nguyện' },
+            { time: '10/05/2024', action: 'Bí thư chi đoàn điều chỉnh: +2 điểm mục Công tác xã hội' }
+        ];
+
+        function renderFee() {
+            feeTableBody.innerHTML = feeData.map(item => `
+                <tr>
+                    <td>${item.month}</td>
+                    <td>${item.money}</td>
+                    <td>${item.date}</td>
+                    <td><span class="status success">${item.status}</span></td>
+                </tr>
+            `).join('');
+        }
+
+        function renderActivity() {
+            activityTableBody.innerHTML = activityData.map(item => `
+                <tr>
+                    <td>${item.name}</td>
+                    <td>${item.role}</td>
+                    <td>${item.time}</td>
+                    <td>${item.proof}</td>
+                </tr>
+            `).join('');
+        }
+
+        function renderScore() {
+            scoreTableBody.innerHTML = scoreData.map(item => `
+                <tr>
+                    <td>${item.criteria}</td>
+                    <td>
+                        <div class="progress"><span style="width:${item.score}%;"></span></div>
+                        <span class="subtext">${item.score} điểm</span>
+                    </td>
+                </tr>
+            `).join('');
+
+            scoreTimeline.innerHTML = scoreHistory.map(item => `
+                <li>
+                    <strong>${item.time}</strong>
+                    <br>
+                    <span class="subtext">${item.action}</span>
+                </li>
+            `).join('');
+        }
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const target = tab.dataset.target;
+
+                tabs.forEach(btn => btn.classList.toggle('active', btn === tab));
+                panels.forEach(panel => panel.classList.toggle('active', panel.id === target));
+            });
+        });
+
+        renderFee();
+        renderActivity();
+        renderScore();
+    </script>
+</body>
+</html>

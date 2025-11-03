@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đổi mật khẩu - QLĐV</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="assets/style.css">
+    <style>
+        .form-layout {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+        }
+
+        .otp-actions {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .status-box {
+            display: none;
+            margin-top: 20px;
+            padding: 14px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: var(--surface-alt);
+            font-size: 14px;
+        }
+
+        .status-box.error {
+            border-color: rgba(239, 68, 68, 0.4);
+            color: var(--accent-danger);
+        }
+
+        .status-box.success {
+            border-color: rgba(37, 99, 235, 0.4);
+            color: var(--primary-dark);
+        }
+
+        .hint-list {
+            margin: 12px 0 0;
+            padding-left: 18px;
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+    <header class="header-top">
+        <div class="header-content">
+            <div class="header-logo">
+                <div class="header-logo-icon"><i class="fa-solid fa-key"></i></div>
+                <div>
+                    <h1>Đổi mật khẩu</h1>
+                    <p>Cập nhật mật khẩu và xác nhận OTP.</p>
+                </div>
+            </div>
+            <div class="header-user">
+                <button onclick="window.location.href='abc.html'">Bảng chức năng</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="breadcrumb">
+        <a href="abc.html">Trang chủ</a>
+        <span> / </span>
+        <span class="current">Đổi mật khẩu</span>
+    </div>
+
+    <main class="container">
+        <section class="card">
+            <div class="card-header">
+                <h2>Thông tin xác thực</h2>
+            </div>
+
+            <form id="passwordForm">
+                <div class="form-layout">
+                    <div class="form-group">
+                        <label for="currentPassword">Mật khẩu hiện tại</label>
+                        <input id="currentPassword" type="password" class="form-control" placeholder="••••••••">
+                    </div>
+                    <div class="form-group">
+                        <label for="newPassword">Mật khẩu mới</label>
+                        <input id="newPassword" type="password" class="form-control" placeholder="Tối thiểu 8 ký tự, bao gồm ký tự đặc biệt">
+                    </div>
+                    <div class="form-group">
+                        <label for="confirmPassword">Xác nhận mật khẩu mới</label>
+                        <input id="confirmPassword" type="password" class="form-control" placeholder="Nhập lại mật khẩu mới">
+                    </div>
+                    <div class="form-group">
+                        <label for="otp">Mã OTP xác thực</label>
+                        <div class="otp-actions">
+                            <input id="otp" type="text" class="form-control" placeholder="6 chữ số" maxlength="6">
+                            <button type="button" class="btn btn-outline" id="sendOtp"><i class="fa-solid fa-paper-plane"></i> Gửi OTP</button>
+                        </div>
+                        <span id="otpInfo" class="subtext">OTP sẽ được gửi tới email trường.</span>
+                    </div>
+                </div>
+
+                <div class="card-section">
+                    <h3>Yêu cầu mật khẩu mạnh</h3>
+                    <ul class="hint-list">
+                        <li>Ít nhất 8 ký tự và chứa ký tự đặc biệt.</li>
+                        <li>Kết hợp chữ hoa, chữ thường và số.</li>
+                        <li>Khác với 3 mật khẩu gần nhất.</li>
+                    </ul>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-success"><i class="fa-solid fa-floppy-disk"></i> Lưu</button>
+                    <button type="button" class="btn btn-outline" id="resetForm">Đặt lại</button>
+                </div>
+            </form>
+
+            <div class="status-box" id="statusBox"></div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        © 2024 Đoàn khoa Công nghệ Số - Quản Lý Đoàn Viên.
+    </footer>
+
+    <script>
+        const form = document.getElementById('passwordForm');
+        const currentPassword = document.getElementById('currentPassword');
+        const newPassword = document.getElementById('newPassword');
+        const confirmPassword = document.getElementById('confirmPassword');
+        const otpInput = document.getElementById('otp');
+        const sendOtpBtn = document.getElementById('sendOtp');
+        const otpInfo = document.getElementById('otpInfo');
+        const statusBox = document.getElementById('statusBox');
+        const resetBtn = document.getElementById('resetForm');
+        let generatedOtp = '';
+        let otpCountdown = null;
+
+        function showStatus(message, isError = false) {
+            statusBox.textContent = message;
+            statusBox.classList.toggle('error', isError);
+            statusBox.classList.toggle('success', !isError);
+            statusBox.style.display = 'block';
+        }
+
+        function validatePasswordStrength(password) {
+            const regex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/;
+            return regex.test(password);
+        }
+
+        function startCountdown(seconds) {
+            let remaining = seconds;
+            otpInfo.textContent = `OTP đã gửi. Mã sẽ hết hạn sau ${remaining}s.`;
+            otpInfo.style.color = 'var(--accent-warning)';
+            otpInput.focus();
+
+            otpCountdown = setInterval(() => {
+                remaining -= 1;
+                if (remaining > 0) {
+                    otpInfo.textContent = `OTP đã gửi. Mã sẽ hết hạn sau ${remaining}s.`;
+                } else {
+                    clearInterval(otpCountdown);
+                    otpInfo.textContent = 'OTP đã hết hạn. Vui lòng gửi lại mã mới.';
+                    otpInfo.style.color = 'var(--accent-danger)';
+                    generatedOtp = '';
+                }
+            }, 1000);
+        }
+
+        sendOtpBtn.addEventListener('click', () => {
+            if (!currentPassword.value || !newPassword.value) {
+                showStatus('Vui lòng nhập mật khẩu hiện tại và mật khẩu mới trước khi nhận OTP.', true);
+                return;
+            }
+            generatedOtp = String(Math.floor(100000 + Math.random() * 900000));
+            showStatus(`Đã gửi OTP tới email đoàn viên. (Demo: ${generatedOtp})`);
+            clearInterval(otpCountdown);
+            startCountdown(60);
+        });
+
+        form.addEventListener('submit', (event) => {
+            event.preventDefault();
+            statusBox.style.display = 'none';
+
+            if (!currentPassword.value) {
+                showStatus('Vui lòng nhập mật khẩu hiện tại.', true);
+                currentPassword.focus();
+                return;
+            }
+            if (!validatePasswordStrength(newPassword.value)) {
+                showStatus('Mật khẩu mới chưa đạt yêu cầu về độ mạnh.', true);
+                newPassword.focus();
+                return;
+            }
+            if (newPassword.value !== confirmPassword.value) {
+                showStatus('Xác nhận mật khẩu chưa khớp.', true);
+                confirmPassword.focus();
+                return;
+            }
+            if (!generatedOtp) {
+                showStatus('Vui lòng yêu cầu mã OTP trước khi xác nhận.', true);
+                return;
+            }
+            if (otpInput.value !== generatedOtp) {
+                showStatus('Mã OTP chưa chính xác hoặc đã hết hạn.', true);
+                return;
+            }
+
+            clearInterval(otpCountdown);
+            showStatus('Đổi mật khẩu thành công. Đăng nhập lại với thông tin mới.', false);
+            form.reset();
+            otpInfo.textContent = 'OTP sẽ được gửi tới email trường.';
+            otpInfo.style.color = 'var(--text-muted)';
+            generatedOtp = '';
+        });
+
+        resetBtn.addEventListener('click', () => {
+            form.reset();
+            statusBox.style.display = 'none';
+            otpInfo.textContent = 'OTP sẽ được gửi tới email trường.';
+            otpInfo.style.color = 'var(--text-muted)';
+            generatedOtp = '';
+            clearInterval(otpCountdown);
+        });
+    </script>
+</body>
+</html>

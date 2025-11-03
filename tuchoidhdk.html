@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Từ chối đăng ký hoạt động - QLĐV</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="assets/style.css">
+    <style>
+        .wrapper {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 24px;
+        }
+
+        .summary-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+        }
+
+        .summary-item {
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 14px;
+            background: var(--surface-alt);
+        }
+
+        .summary-item strong {
+            display: block;
+            font-size: 14px;
+            margin-bottom: 6px;
+        }
+
+        .applicant-card {
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 14px;
+            margin-bottom: 12px;
+            background: var(--surface);
+            cursor: pointer;
+        }
+
+        .applicant-card.active {
+            border-color: var(--primary-dark);
+            background: var(--surface-alt);
+        }
+
+        .applicant-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .detail-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .detail-tags span {
+            padding: 6px 10px;
+            border-radius: 999px;
+            background: var(--surface-alt);
+            border: 1px solid var(--border-color);
+        }
+
+        .log {
+            max-height: 220px;
+            overflow: auto;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 16px;
+            background: var(--surface);
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+    <header class="header-top">
+        <div class="header-content">
+            <div class="header-logo">
+                <div class="header-logo-icon"><i class="fa-solid fa-user-xmark"></i></div>
+                <div>
+                    <h1>Quản lý hồ sơ đăng ký</h1>
+                    <p>Từ chối hoặc ghi chú bổ sung cho đoàn viên.</p>
+                </div>
+            </div>
+            <div class="header-user">
+                <button onclick="window.location.href='abc.html'">Bảng chức năng</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="breadcrumb">
+        <a href="abc.html">Trang chủ</a>
+        <span> / </span>
+        <span class="current">Từ chối đăng ký hoạt động</span>
+    </div>
+
+    <main class="container">
+        <section class="card">
+            <div class="card-header">
+                <h2>Tổng quan</h2>
+            </div>
+
+            <div class="summary-list" id="summaryBox">
+                <div class="summary-item">
+                    <strong>Số hồ sơ chờ</strong>
+                    <p class="subtext" id="pendingCount">0 hồ sơ</p>
+                </div>
+                <div class="summary-item">
+                    <strong>Đã từ chối tuần này</strong>
+                    <p class="subtext">3 hồ sơ</p>
+                </div>
+                <div class="summary-item">
+                    <strong>Hoạt động đang xử lý</strong>
+                    <p class="subtext" id="activityName">--</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="card">
+            <div class="card-header">
+                <h2>Hồ sơ chờ duyệt</h2>
+            </div>
+
+            <div class="wrapper">
+                <aside id="applicantList"></aside>
+
+                <section>
+                    <div class="card-section">
+                        <h3>Thông tin chi tiết</h3>
+                        <p class="subtext" id="detailInfo">Chưa chọn hồ sơ.</p>
+                        <ul class="timeline" id="detailTimeline"></ul>
+                        <div class="detail-tags" id="detailTags"></div>
+                    </div>
+
+                    <form id="rejectForm">
+                        <div class="card-section">
+                            <h3>Lý do từ chối</h3>
+                            <div class="form-group">
+                                <label for="reason">Chọn lý do chính</label>
+                                <select id="reason" class="form-select">
+                                    <option value="">-- Chọn lý do --</option>
+                                    <option value="minh-chung">Thiếu minh chứng bắt buộc</option>
+                                    <option value="thoi-gian">Xung đột thời gian với hoạt động khác</option>
+                                    <option value="yeu-cau">Không đáp ứng tiêu chí hoạt động</option>
+                                    <option value="khac">Khác (ghi chú chi tiết)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="note">Ghi chú gửi đoàn viên</label>
+                                <textarea id="note" class="form-textarea" placeholder="Ví dụ: Vui lòng bổ sung giấy xác nhận tham gia hoạt động tình nguyện cấp thành phố..."></textarea>
+                            </div>
+                        </div>
+                        <div class="card-section" style="display:flex; gap:12px; flex-wrap:wrap;">
+                            <button type="submit" class="btn btn-danger"><i class="fa-solid fa-thumbs-down"></i> Từ chối</button>
+                            <button type="button" class="btn btn-outline" id="skipBtn">Bỏ qua</button>
+                        </div>
+                    </form>
+                </section>
+            </div>
+        </section>
+
+        <section class="card">
+            <div class="card-header">
+                <h2>Nhật ký xử lý</h2>
+            </div>
+            <div class="log" id="log"></div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        © 2024 Đoàn khoa Công nghệ Số - Quản Lý Đoàn Viên.
+    </footer>
+
+    <script>
+        const applications = [
+            {
+                id: 1,
+                name: 'Nguyễn Hữu Toàn',
+                class: 'CNS K18',
+                activity: 'Chiến dịch mùa hè xanh 2024',
+                submittedAt: '2024-05-10 08:15',
+                status: 'pending',
+                tags: ['Ưu tiên đoàn viên mới', 'Có minh chứng CLB tình nguyện'],
+                timeline: [
+                    { time: '2024-05-09 22:40', action: 'Hoàn tất biểu mẫu đăng ký' },
+                    { time: '2024-05-10 08:15', action: 'Tải lên giấy xác nhận tham gia CLB' }
+                ]
+            },
+            {
+                id: 2,
+                name: 'Phạm Gia Linh',
+                class: 'KT K19',
+                activity: 'Tổ chức hội trại truyền thống khoa',
+                submittedAt: '2024-05-11 09:05',
+                status: 'pending',
+                tags: ['Thiếu minh chứng'],
+                timeline: [
+                    { time: '2024-05-11 09:05', action: 'Gửi form đăng ký' }
+                ]
+            },
+            {
+                id: 3,
+                name: 'Trần Quốc Tài',
+                class: 'CKM K17',
+                activity: 'Ngày hội hiến máu nhân đạo',
+                submittedAt: '2024-05-11 14:45',
+                status: 'pending',
+                tags: ['Đăng ký lần 2 trong tháng'],
+                timeline: [
+                    { time: '2024-05-11 14:45', action: 'Nộp đơn đăng ký' },
+                    { time: '2024-05-11 14:50', action: 'Tải lên giấy khám sức khỏe' }
+                ]
+            }
+        ];
+
+        const applicantList = document.getElementById('applicantList');
+        const detailInfo = document.getElementById('detailInfo');
+        const detailTimeline = document.getElementById('detailTimeline');
+        const detailTags = document.getElementById('detailTags');
+        const rejectForm = document.getElementById('rejectForm');
+        const reasonSelect = document.getElementById('reason');
+        const noteInput = document.getElementById('note');
+        const logArea = document.getElementById('log');
+        const pendingCount = document.getElementById('pendingCount');
+        const activityName = document.getElementById('activityName');
+        const skipBtn = document.getElementById('skipBtn');
+        let selectedId = null;
+
+        function renderSummary() {
+            const pending = applications.filter(app => app.status === 'pending');
+            pendingCount.textContent = `${pending.length} hồ sơ`;
+            activityName.textContent = selectedId
+                ? applications.find(app => app.id === selectedId).activity
+                : 'Chưa chọn hoạt động';
+        }
+
+        function renderApplications() {
+            applicantList.innerHTML = applications
+                .filter(app => app.status === 'pending')
+                .map(app => `
+                    <div class="applicant-card ${selectedId === app.id ? 'active' : ''}" data-id="${app.id}">
+                        <div class="applicant-meta">
+                            <strong>${app.name}</strong>
+                            <span class="status warning">Chờ duyệt</span>
+                        </div>
+                        <p class="subtext">${app.class} • ${app.activity}</p>
+                        <p class="subtext">Gửi lúc ${app.submittedAt}</p>
+                    </div>
+                `).join('');
+
+            if (applications.filter(app => app.status === 'pending').length === 0) {
+                applicantList.innerHTML = '<p class="subtext">Không còn hồ sơ chờ duyệt.</p>';
+            }
+
+            renderSummary();
+        }
+
+        function renderDetail(id) {
+            const app = applications.find(item => item.id === id);
+            if (!app) {
+                detailInfo.textContent = 'Chưa chọn hồ sơ.';
+                detailTimeline.innerHTML = '';
+                detailTags.innerHTML = '';
+                return;
+            }
+
+            detailInfo.textContent = `${app.name} • ${app.class} • Hoạt động: ${app.activity}`;
+            detailTimeline.innerHTML = app.timeline
+                .map(item => `<li><strong>${item.time}</strong><br><span class="subtext">${item.action}</span></li>`)
+                .join('');
+            detailTags.innerHTML = app.tags
+                .map(tag => `<span>${tag}</span>`)
+                .join('');
+            activityName.textContent = app.activity;
+        }
+
+        applicantList.addEventListener('click', (event) => {
+            const card = event.target.closest('.applicant-card');
+            if (!card) return;
+            selectedId = Number(card.dataset.id);
+            renderApplications();
+            renderDetail(selectedId);
+        });
+
+        rejectForm.addEventListener('submit', (event) => {
+            event.preventDefault();
+            if (!selectedId) {
+                alert('Vui lòng chọn một hồ sơ trước khi xử lý.');
+                return;
+            }
+            if (!reasonSelect.value) {
+                alert('Vui lòng chọn lý do từ chối.');
+                reasonSelect.focus();
+                return;
+            }
+            const application = applications.find(app => app.id === selectedId);
+            application.status = 'rejected';
+            const note = noteInput.value.trim() || 'Không có ghi chú bổ sung.';
+            const reasonText = reasonSelect.options[reasonSelect.selectedIndex].text;
+            const timestamp = new Date().toLocaleString('vi-VN');
+
+            const message = `[${timestamp}] Đã từ chối ${application.name} (${application.class}) cho hoạt động "${application.activity}". Lý do: ${reasonText}. Ghi chú: ${note}`;
+            const line = document.createElement('p');
+            line.textContent = message;
+            logArea.appendChild(line);
+
+            alert('Đã cập nhật trạng thái hồ sơ và gửi thông báo cho đoàn viên.');
+            reasonSelect.value = '';
+            noteInput.value = '';
+            selectedId = null;
+            renderApplications();
+            renderDetail(null);
+        });
+
+        skipBtn.addEventListener('click', () => {
+            selectedId = null;
+            rejectForm.reset();
+            renderApplications();
+            renderDetail(null);
+        });
+
+        renderApplications();
+        renderDetail(null);
+    </script>
+</body>
+</html>

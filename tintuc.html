@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tin tức &amp; thông báo - QLĐV</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="assets/style.css">
+    <style>
+        .layout {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        .filter-card {
+            border-radius: 10px;
+            padding: 18px;
+            background: var(--surface);
+            border: 1px solid var(--border-color);
+        }
+
+        .news-card {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding: 18px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            background: var(--surface);
+            margin-bottom: 16px;
+            transition: border-color 0.2s ease, background 0.2s ease;
+        }
+
+        .news-card:hover {
+            border-color: var(--primary-dark);
+            background: var(--surface-alt);
+        }
+
+        .news-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        .news-content h3 {
+            margin: 0 0 8px;
+            font-size: 18px;
+        }
+
+        .news-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .badge-live {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(239, 68, 68, 0.12);
+            color: var(--accent-danger);
+            font-size: 12px;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <header class="header-top">
+        <div class="header-content">
+            <div class="header-logo">
+                <div class="header-logo-icon"><i class="fa-solid fa-bullhorn"></i></div>
+                <div>
+                    <h1>Tin tức &amp; thông báo</h1>
+                    <p>Cập nhật hoạt động và thông tin chính thức.</p>
+                </div>
+            </div>
+            <div class="header-user">
+                <button onclick="window.location.href='abc.html'">Bảng chức năng</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="breadcrumb">
+        <a href="abc.html">Trang chủ</a>
+        <span> / </span>
+        <span class="current">Tin tức &amp; Thông báo</span>
+    </div>
+
+    <main class="container">
+        <section class="card">
+            <div class="card-header">
+                <h2>Bộ lọc tin</h2>
+            </div>
+
+            <div class="layout">
+                <aside class="filter-card">
+                    <div class="form-group">
+                        <label for="search">Từ khóa</label>
+                        <input id="search" type="search" class="form-control" placeholder="Hoạt động, thông báo...">
+                    </div>
+                    <div class="form-group">
+                        <label for="topic">Chủ đề</label>
+                        <select id="topic" class="form-select">
+                            <option value="all">Tất cả</option>
+                            <option value="thong-bao">Thông báo</option>
+                            <option value="hoat-dong">Hoạt động</option>
+                            <option value="tuyen-dung">Tuyển cộng tác viên</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="unit">Đơn vị</label>
+                        <select id="unit" class="form-select">
+                            <option value="all">Tất cả đơn vị</option>
+                            <option value="doan-truong">Đoàn trường</option>
+                            <option value="doan-khoa-cns">Đoàn khoa CNS</option>
+                            <option value="hoi-sinh-vien">Hội sinh viên</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="time">Thời gian</label>
+                        <select id="time" class="form-select">
+                            <option value="all">Bất kỳ</option>
+                            <option value="week">Trong tuần</option>
+                            <option value="month">Trong tháng</option>
+                            <option value="quarter">3 tháng gần nhất</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="onlyImportant">
+                            Chỉ hiển thị tin quan trọng
+                        </label>
+                    </div>
+                </aside>
+
+                <section id="newsList"></section>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        © 2024 Đoàn khoa Công nghệ Số - Quản Lý Đoàn Viên.
+    </footer>
+
+    <script>
+        const newsItems = [
+            {
+                id: 1,
+                title: 'Thông báo lịch sinh hoạt toàn Đoàn tháng 5/2024',
+                topic: 'thong-bao',
+                unit: 'doan-truong',
+                time: 'week',
+                publishAt: '12/05/2024 09:30',
+                author: 'Văn phòng Đoàn trường',
+                summary: 'Đề nghị các chi đoàn chuẩn bị báo cáo sinh hoạt định kỳ và gửi về trước ngày 20/05.',
+                important: true,
+                attachments: ['Lịch sinh hoạt 05/2024.pdf']
+            },
+            {
+                id: 2,
+                title: 'Mở đăng ký chiến dịch mùa hè xanh 2024',
+                topic: 'hoat-dong',
+                unit: 'doan-khoa-cns',
+                time: 'month',
+                publishAt: '10/05/2024 16:20',
+                author: 'Đoàn khoa CNS',
+                summary: 'Chiến dịch tình nguyện kéo dài 6 tuần với nhiều hoạt động hỗ trợ cộng đồng và phát triển kỹ năng.',
+                important: true,
+                attachments: ['Kế hoạch chiến dịch.pdf']
+            },
+            {
+                id: 3,
+                title: 'Tuyển cộng tác viên truyền thông QLĐV',
+                topic: 'tuyen-dung',
+                unit: 'doan-khoa-cns',
+                time: 'month',
+                publishAt: '08/05/2024 11:00',
+                author: 'Ban Truyền thông QLĐV',
+                summary: 'Tìm kiếm 10 cộng tác viên phụ trách nội dung số, thiết kế đồ họa và sản xuất video.',
+                important: false,
+                attachments: ['Mô tả công việc.docx']
+            },
+            {
+                id: 4,
+                title: 'Kết quả vòng chung kết cuộc thi ý tưởng chuyển đổi số',
+                topic: 'hoat-dong',
+                unit: 'doan-truong',
+                time: 'quarter',
+                publishAt: '05/05/2024 19:45',
+                author: 'Ban tổ chức cuộc thi',
+                summary: 'Xin chúc mừng nhóm CNS-Alpha đạt giải Nhất với dự án “Trợ lý ảo hỗ trợ công tác Đoàn”.',
+                important: false,
+                attachments: []
+            }
+        ];
+
+        const filters = {
+            search: document.getElementById('search'),
+            topic: document.getElementById('topic'),
+            unit: document.getElementById('unit'),
+            time: document.getElementById('time'),
+            onlyImportant: document.getElementById('onlyImportant')
+        };
+        const newsList = document.getElementById('newsList');
+
+        function matchFilter(item) {
+            const keyword = filters.search.value.trim().toLowerCase();
+            const matchKeyword = !keyword
+                || item.title.toLowerCase().includes(keyword)
+                || item.summary.toLowerCase().includes(keyword);
+            const matchTopic = filters.topic.value === 'all' || item.topic === filters.topic.value;
+            const matchUnit = filters.unit.value === 'all' || item.unit === filters.unit.value;
+            const matchTime = filters.time.value === 'all' || item.time === filters.time.value;
+            const matchImportant = !filters.onlyImportant.checked || item.important;
+            return matchKeyword && matchTopic && matchUnit && matchTime && matchImportant;
+        }
+
+        function renderNews() {
+            const filtered = newsItems.filter(matchFilter);
+
+            newsList.innerHTML = filtered.map(item => `
+                <article class="news-card">
+                    <div>
+                        <div class="news-meta">
+                            <span><i class="fa-solid fa-calendar-day"></i> ${item.publishAt}</span>
+                            <span><i class="fa-solid fa-user-pen"></i> ${item.author}</span>
+                            ${item.important ? '<span class="badge-live"><i class="fa-solid fa-circle"></i> Quan trọng</span>' : ''}
+                        </div>
+                        <div class="news-content">
+                            <h3>${item.title}</h3>
+                            <p class="subtext">${item.summary}</p>
+                            <div class="news-actions">
+                                <button class="btn btn-outline" onclick="alert('Tính năng xem chi tiết đang được cập nhật.')"><i class="fa-solid fa-eye"></i> Xem chi tiết</button>
+                            </div>
+                            ${item.attachments.length ? `
+                                <div class="notes" style="margin-top:14px;">
+                                    <strong>Tài liệu đính kèm:</strong>
+                                    <ul style="margin:6px 0 0 20px; padding:0; color:var(--text-dark);">
+                                        ${item.attachments.map(file => `<li>${file}</li>`).join('')}
+                                    </ul>
+                                </div>
+                            ` : ''}
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+
+            if (!filtered.length) {
+                newsList.innerHTML = '<p class="subtext">Không có tin phù hợp với bộ lọc hiện tại.</p>';
+            }
+        }
+
+        Object.values(filters).forEach(element => {
+            element.addEventListener('input', renderNews);
+            element.addEventListener('change', renderNews);
+        });
+
+        renderNews();
+    </script>
+</body>
+</html>
